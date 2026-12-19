@@ -1,0 +1,8 @@
+{
+  "name": "pantum-usb-host",
+  "platforms": ["android"],
+  "android": {
+    "modules": ["expo.modules.pantumusbhost.PantumUsbHostModule"]
+  }
+}
+

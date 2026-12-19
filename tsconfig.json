@@ -8,6 +8,9 @@
       ],
       "@/assets/*": [
         "./assets/*"
+      ],
+      "pantum-usb-host": [
+        "./modules/pantum-usb-host/src"
       ]
     }
   },

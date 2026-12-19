@@ -1,0 +1,9 @@
+{
+  "name": "pantum-usb-host",
+  "version": "1.0.0",
+  "description": "Local Expo native module for Pantum USB Host communication",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "private": true
+}
+

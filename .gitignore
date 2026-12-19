@@ -41,3 +41,10 @@ example
 # generated native folders
 /ios
 /android
+
+# native module build output
+.cxx/
+modules/*/android/build/
+
+# local design backups
+ui-backup-*/
