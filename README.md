@@ -2,8 +2,8 @@
 
 # 🖨️ Pantum Mobile Print
 
-**Print from your Android phone to a Pantum P2500 laser printer over a USB OTG cable.**
-No Wi-Fi, no computer and no driver needed.
+**Print from your Android phone to a Pantum P2500 Series monochrome laser printer over a USB OTG cable.**
+No Wi-Fi, no computer and no driver needed. Tested on the **Pantum P2518** (P2500 Series).
 
 [![Download APK](https://img.shields.io/badge/Download-APK-14161C?style=for-the-badge&logo=android&logoColor=white)](https://github.com/RiteshDev99/pantum-mobile-print/releases/latest/download/pantum-mobile-print.apk)
 &nbsp;
@@ -45,18 +45,19 @@ No Wi-Fi, no computer and no driver needed.
 3. Turn the printer on and plug it into the phone with a **USB OTG cable or adapter**.
 4. When Android asks to open **Pantum** for the USB device, tap **OK**. That's it.
 
-> **What you need:** an Android phone that supports USB OTG (most do) and a Pantum **P2500** series printer.
+> **What you need:** an Android phone that supports USB OTG (most do) and a **Pantum P2500 Series** monochrome laser printer (tested on the **Pantum P2518**).
 
 ---
 
 ## ✅ Compatibility
 
 - **Printer series:** Pantum P2500 Series
-- **Tested printer:** Pantum P2518
+- **Printer type:** Monochrome (Black & White) Laser Printer
+- **Tested printer:** Pantum P2518 (part of the Pantum P2500 Series)
 - **Tested connection:** USB OTG
 - **Tested Android version:** Android 15
 
-Other P2500 series models have not yet been independently tested. Compatibility may vary by model. The P2200 and P2600 series use the same driver family and have also not been tested.
+The **Pantum P2518** is the only confirmed tested model. Other Pantum P2500 Series models have not yet been independently tested, and compatibility is not guaranteed across the entire series. The P2200 and P2600 series use the same driver family and have also not been tested.
 
 ---
 
@@ -79,7 +80,7 @@ Other P2500 series models have not yet been independently tested. Compatibility 
 
 ## 🔬 How it works: the reverse-engineered protocol
 
-Pantum does not publish the language the P2500 understands, and there is no Android driver.
+Pantum does not publish the language the Pantum P2500 Series printers understand, and there is no Android driver.
 To print from a phone, the print format had to be **worked out from Pantum's own desktop drivers**
 and then **rebuilt from scratch** inside the app.
 
@@ -124,7 +125,7 @@ Key findings from the disassembly:
 
 1. A standalone C generator rebuilt the stream and compared it **byte for byte** with the official driver's output.
 2. All 27 generated stripes were decoded with the reference **JBIG-KIT** library to confirm the images.
-3. Only then was the stream sent to a real P2518. The page came out.
+3. Only then was the stream sent to a real **Pantum P2518** (P2500 Series). The page came out.
 
 ### 4. Inside the app
 
@@ -135,7 +136,7 @@ flowchart LR
     C --> D[Flip + bit-reverse<br/>JBIG1 compress]
     D --> E[48-byte stripe headers<br/>+ PJL envelope]
     E --> F[USB bulk transfer<br/>over OTG]
-    F --> G[🖨️ Pantum P2500]
+    F --> G["🖨️ Pantum P2500 Series (tested: P2518)"]
 ```
 
 The heavy work runs in a custom **Kotlin + C native module** (`modules/pantum-usb-host`).
@@ -196,6 +197,6 @@ docs/                   Architecture notes and screenshots
 
 <div align="center">
 
-*Pantum and P2500 are trademarks of their respective owner. This project is independent and unofficial.*
+*Pantum and P2500 Series are trademarks of their respective owner. This project is independent and unofficial.*
 
 </div>
