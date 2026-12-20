@@ -46,7 +46,17 @@ No Wi-Fi, no computer and no driver needed.
 4. When Android asks to open **Pantum** for the USB device, tap **OK**. That's it.
 
 > **What you need:** an Android phone that supports USB OTG (most do) and a Pantum **P2500** series printer.
-> Tested on a Pantum P2500 with an Android 15 phone. The P2200 and P2600 use the same driver family but have not been tested.
+
+---
+
+## ✅ Compatibility
+
+- **Printer series:** Pantum P2500 Series
+- **Tested printer:** Pantum P2518
+- **Tested connection:** USB OTG
+- **Tested Android version:** Android 15
+
+Other P2500 series models have not yet been independently tested. Compatibility may vary by model. The P2200 and P2600 series use the same driver family and have also not been tested.
 
 ---
 
@@ -114,7 +124,7 @@ Key findings from the disassembly:
 
 1. A standalone C generator rebuilt the stream and compared it **byte for byte** with the official driver's output.
 2. All 27 generated stripes were decoded with the reference **JBIG-KIT** library to confirm the images.
-3. Only then was the stream sent to a real P2500. The page came out.
+3. Only then was the stream sent to a real P2518. The page came out.
 
 ### 4. Inside the app
 
